@@ -31,7 +31,7 @@ export function FaqItem({ question, answer }: { question: string; answer: string
     event.preventDefault();
     // FLIP the height change: layout commits once; only transforms/opacity animate.
     // Native <details> still works without JS, including keyboard activation.
-    const moving = [...document.querySelectorAll<HTMLElement>('.faq-item, .closing, .site-footer')].filter(element => element !== details.parentElement);
+    const moving = [...document.querySelectorAll<HTMLElement>('.faq-item, .cta, .footer')].filter(element => element !== details.parentElement);
     const before = moving.map(element => element.getBoundingClientRect().top);
     const ruleTop = rule.current?.getBoundingClientRect().top ?? 0;
     clear();

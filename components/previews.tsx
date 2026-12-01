@@ -5,17 +5,55 @@ import { Icon } from './icon';
 /* Stand-ins for the two Telegram bots until real captures are added (see config/products.ts).
    They are labelled as examples on the page; replace them with real screenshots when you have them. */
 
-export function SignalBubble() {
+export type SignalKind = 'long' | 'short' | 'bounce';
+
+export type SignalExample = {
+  kind: SignalKind;
+  pair: string;
+  timeframe: string;
+  note: string;
+  entry: string;
+  stop: string;
+  target: string;
+};
+
+const kindLabel: Record<SignalKind, string> = { long: 'Clear long', short: 'Clear short', bounce: 'Bounce long' };
+
+/** Example signals, one of each type. Labelled as examples wherever they appear. */
+export const exampleSignals: SignalExample[] = [
+  {
+    kind: 'long', pair: 'SOLUSDT', timeframe: '4H',
+    note: 'Price swept the support zone, then closed back above it. The regime has turned bullish and the sweep left resting buy-side liquidity above. Long from the reclaim, stop under the wick.',
+    entry: '182.40', stop: '176.90', target: '194.00',
+  },
+  {
+    kind: 'short', pair: 'AVAXUSDT', timeframe: '4H',
+    note: 'Price ran the highs into resistance and was rejected inside the zone. The trend is down and rallies are being sold. Short from the rejection, stop above the sweep.',
+    entry: '41.85', stop: '43.20', target: '38.10',
+  },
+  {
+    kind: 'bounce', pair: 'LINKUSDT', timeframe: '1H',
+    note: 'The bigger trend is still down, but price swept the range low and reclaimed it. This is a bounce, not a reversal: tighter target, quicker exit.',
+    entry: '17.62', stop: '17.21', target: '18.45',
+  },
+];
+
+export function SignalTag({ kind }: { kind: SignalKind }) {
+  return <span className={`tag tag-${kind === 'short' ? 'short' : kind === 'bounce' ? 'bounce' : 'long'}`}>{kindLabel[kind]}</span>;
+}
+
+export function SignalBubble({ signal = exampleSignals[0], compact = false }: { signal?: SignalExample; compact?: boolean }) {
+  const note = compact ? `${signal.note.split('. ')[0]}.` : signal.note;
   return (
     <div className="bubble">
-      <p className="bubble-title"><span className="tag tag-go">Long</span>SOLUSDT · 4H</p>
-      <p>Support held after a liquidity sweep. Regime: edge confirmed.</p>
+      <p className="bubble-title"><SignalTag kind={signal.kind} />{signal.pair} · {signal.timeframe}</p>
+      <p className="bubble-note">{note}</p>
       <dl className="levels">
-        <div><dt>Entry</dt><dd>182.40</dd></div>
-        <div><dt>Stop</dt><dd>176.90</dd></div>
-        <div><dt>Target</dt><dd>194.00</dd></div>
+        <div><dt>Entry</dt><dd>{signal.entry}</dd></div>
+        <div><dt>Stop</dt><dd>{signal.stop}</dd></div>
+        <div><dt>Target</dt><dd>{signal.target}</dd></div>
       </dl>
-      <p className="bubble-foot">Valid for 48 hours</p>
+      <p className="bubble-foot">Exit window: 48 hours</p>
     </div>
   );
 }
@@ -23,7 +61,7 @@ export function SignalBubble() {
 export function TakeProfitBubble() {
   return (
     <div className="bubble bubble-win">
-      <p className="bubble-title"><Icon name="check" size={16} />Take-profit hit</p>
+      <p className="bubble-title"><Icon name="check" size={16} />Take-profit hit <span className="r-value">+2.1R</span></p>
       <p>SOLUSDT reached 194.00. Setup closed.</p>
     </div>
   );

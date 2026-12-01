@@ -1,58 +1,47 @@
-import { faqs, links, pricing, products, siteConfig } from '@/config/products';
-import type { Product } from '@/config/products';
-import { Brand, Icon } from './icon';
-import { Header } from './header';
-import { HowItWorks } from './how-it-works';
+import { builtOn, facts, faqs, links, pricing, products, siteConfig } from '@/config/products';
 import { AccessLink } from './access-link';
-import { ScreenshotPreview } from './screenshot-preview';
-import { Clouds, SkyClouds } from './clouds';
-import { CountPrice, HeroMotion, MotionSection, PlanMotion, RevealHeading, TypedHeading } from './motion';
 import { FaqItem } from './faq-item';
-import { AgentExample, SignalBubble, SignalsExample, TakeProfitBubble } from './previews';
+import { Header } from './header';
+import { SetupDemo } from './how-it-works';
+import { Brand, Icon } from './icon';
+import { CountPrice, MotionGroup, MotionSection, PlanMotion } from './motion';
+import { Network } from './network';
+import { exampleSignals, SignalTag } from './previews';
 
-const heroHeadline = 'Your next setup.';
+const pad = (n: number) => String(n).padStart(2, '0');
 
-function ProductMedia({ product }: { product: Product }) {
-  if (product.detail) return <ScreenshotPreview product={product} use={product.detail} crop />;
-  if (product.screenshot) return <ScreenshotPreview product={product} />;
-  return product.id === 'agent' ? <AgentExample /> : <SignalsExample />;
-}
-
-function StartButtons() {
-  return (
-    <div className="start-buttons">
-      <a className="button button-primary button-large" href="#pricing">See plans</a>
-      <a className="button button-outline button-large" href={links.app} target="_blank" rel="noopener noreferrer">Open the web app<span className="sr-only"> (opens in a new tab)</span></a>
+/* Small glass UI cards that sit on each product tile, Lightspark style. Example content only. */
+function TileArt({ id }: { id: string }) {
+  if (id === 'signals') return (
+    <div className="glass">
+      <p className="glass-top"><span className="tag tag-long">Clear long</span><span>4H</span></p>
+      <p className="glass-big">SOLUSDT</p>
+      <div className="glass-levels"><span>Entry<b>182.40</b></span><span>Stop<b>176.90</b></span><span>TP<b>194.00</b></span></div>
     </div>
   );
+  if (id === 'web') return (
+    <div className="glass">
+      <p className="glass-label">Market regime</p>
+      <p className="glass-big">Bearish, selective</p>
+      <svg className="glass-spark" viewBox="0 0 120 32"><path d="M0 8 L14 10 L26 7 L38 14 L50 12 L62 19 L74 17 L86 23 L98 21 L120 28" /></svg>
+    </div>
+  );
+  if (id === 'agent') return (
+    <div className="glass glass-chat">
+      <p className="glass-me">Why is BTC weak today?</p>
+      <p className="glass-bot">It lost the 4H range low and the regime flipped bearish. Wait for a reclaim before longs.</p>
+    </div>
+  );
+  return null;
 }
 
-function Pricing() {
+function SectionHead({ index, title, lede, id }: { index: string; title: string; lede?: string; id?: string }) {
   return (
-    <section id="pricing" className="pricing">
-      <div className="container">
-        <RevealHeading>Signals for $9.99. Everything for $19.99.</RevealHeading>
-        <p className="section-lede">Basic sends confirmed setups to your Telegram. Pro adds Agent Swift, the TradingView Indicator and every new feature.</p>
-        <div className="plans">
-          {pricing.plans.map((plan, index) => (
-            <PlanMotion className={`plan plan-${plan.id}`} key={plan.id} index={index}>
-              <h3>{plan.name}</h3>
-              <p className="plan-price"><CountPrice price={plan.price} delay={index * 140} /> {plan.period}</p>
-              <p className="plan-summary">{plan.summary}</p>
-              <ul className="points">
-                {plan.features.map((feature, index) => <li key={feature} style={{ animationDelay: `${300 + index * 90}ms` }}><Icon name="check" size={17} /><span>{feature}</span></li>)}
-              </ul>
-              {pricing.checkoutAvailable ? (
-                <a className={`button button-${plan.id === 'pro' ? 'primary' : 'outline'} button-large`} href={pricing.checkoutUrl} target="_blank" rel="noopener noreferrer">{plan.cta}<span className="sr-only"> (opens in a new tab)</span></a>
-              ) : (
-                <p className="plan-soon"><span className="pending-dot" />Opens soon.</p>
-              )}
-            </PlanMotion>
-          ))}
-        </div>
-        <p className="plan-note">{pricing.note}</p>
-      </div>
-    </section>
+    <div className="section-head">
+      <p className="section-index"><span>{index}</span>{id}</p>
+      <h2>{title}</h2>
+      {lede && <p className="section-lede">{lede}</p>}
+    </div>
   );
 }
 
@@ -62,88 +51,196 @@ export function Site() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main">
-        <HeroMotion headline={heroHeadline}>
-          <SkyClouds />
-          <div className="container hero-inner">
-            <p className="kicker">Crypto and forex setups</p>
-            <TypedHeading text={heroHeadline} />
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <p className="hero-lede">Most of the market isn’t worth trading. SwiftChart reads the charts for you and messages you on Telegram only when a setup is confirmed.</p>
-                <StartButtons />
-                <p className="hero-note">No trades are placed for you. Every decision stays yours.</p>
-              </div>
-              <div className="stage">
-                <div className="float float-signal"><div className="notification-enter"><div className="hero-parallax" data-parallax><div className="float-surface card">
-                  <span className="pulse" aria-hidden="true" />
-                  <p className="float-label"><Icon name="signals" size={16} />SwiftChart Signals</p>
-                  <SignalBubble />
-                </div></div></div></div>
-                <div className="stage-phone"><div className="phone-rise"><div className="phone-bob"><div className="hero-parallax" data-parallax><ScreenshotPreview product={products.find(p => p.id === 'web')!} /></div></div></div></div>
-                <div className="float float-win"><div className="notification-enter"><div className="hero-parallax" data-parallax><div className="float-surface card">
-                  <p className="float-label"><Icon name="signals" size={16} />SwiftChart Signals</p>
-                  <TakeProfitBubble />
-                </div></div></div></div>
-                <p className="stage-note">The phone is the real app. The messages are examples.</p>
-              </div>
+        {/* Hero */}
+        <MotionSection className="hero" id="top">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="shell hero-copy">
+            <h1>Your next setup, <span className="h1-muted">confirmed.</span></h1>
+            <p className="hero-lede">SwiftChart reads the crypto market around the clock and messages you on Telegram only when a setup is confirmed, with the entry, the stop, the targets and the reason why.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary btn-lg" href="#pricing">Get started<Icon name="arrow" size={18} /></a>
+              <a className="btn btn-ghost btn-lg" href={links.app} target="_blank" rel="noopener noreferrer">Open the web app<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
-          <Clouds id="clouds-hero" />
-        </HeroMotion>
+          <div className="shell">
+            <div className="frame hero-frame">
+              <span className="frame-corner tl" /><span className="frame-corner tr" /><span className="frame-corner bl" /><span className="frame-corner br" />
+              <Network />
+            </div>
+          </div>
+        </MotionSection>
 
-        <HowItWorks />
+        {/* Stats */}
+        <section className="stats" aria-label="SwiftChart at a glance">
+          <MotionGroup className="shell stats-grid">
+            {facts.map((f, i) => (
+              <div className="stat" key={f.label}>
+                <p className="stat-label">{f.label}</p>
+                <div>
+                  <p className="stat-value">{f.value}</p>
+                  <p className="stat-caption">{f.caption}</p>
+                  <p className="stat-note">{f.note}</p>
+                </div>
+                <p className="stat-index">{pad(i + 1)}</p>
+              </div>
+            ))}
+          </MotionGroup>
+        </section>
 
-        <section id="products" className="products">
-          <div className="container">
-            <RevealHeading>Four ways to use it</RevealHeading>
-            <p className="section-lede">The same analysis sits behind all four. Pick the one that fits how you trade, or use them together.</p>
-            <div className="bento">
-              {products.map(product => (
-                <article id={`product-${product.id}`} className={`tile tile-${product.id} card`} key={product.id}>
-                  <div className="tile-copy">
-                    <p className="product-name"><span className="product-icon"><Icon name={product.id} size={20} /></span>{product.name}<span className="platform">{product.platform}</span><span className="platform">{product.plan}</span></p>
-                    <h3>{product.headline}</h3>
-                    <p className="product-description">{product.description}</p>
-                    <ul className="points">
-                      {product.points.map(point => <li key={point}><Icon name="check" size={17} /><span>{point}</span></li>)}
-                    </ul>
-                    <AccessLink product={product} variant={product.id === 'signals' ? 'primary' : 'outline'} />
+        {/* Intro statement */}
+        <MotionSection className="statement">
+          <div className="shell">
+            <p className="statement-text">Most days, SwiftChart sends nothing. <span>That is the point. It drops every setup that is not clean, so what reaches your phone is the short list: the trades worth taking, written up so you know why.</span></p>
+          </div>
+        </MotionSection>
+
+        {/* Products */}
+        <section id="products" className="section">
+          <div className="shell">
+            <SectionHead index="01" id="Products" title="Three ways to use it" lede="The same analysis sits behind all three. Use the one that fits how you trade, or all of them together." />
+            <MotionGroup className="tiles">
+              {products.map(p => (
+                <article className="tile" key={p.id} id={`product-${p.id}`}>
+                  <div className={`tile-visual tile-${p.id}`} aria-hidden="true">
+                    <TileArt id={p.id} />
                   </div>
-                  <div className="tile-media"><ProductMedia product={product} /></div>
+                  <p className="tile-meta">{p.platform}<span>·</span>{p.plan}</p>
+                  <h3>{p.shortName}</h3>
+                  <p className="tile-line">{p.headline}</p>
+                  <div className="tile-link"><AccessLink product={p} /></div>
                 </article>
+              ))}
+            </MotionGroup>
+          </div>
+        </section>
+
+        {/* Showcase */}
+        <section id="how" className="section showcase">
+          <div className="shell">
+            <SectionHead index="02" id="How it works" title="How a setup gets made" lede="One example from start to finish. The numbers on the chart match the four steps underneath." />
+            <SetupDemo />
+          </div>
+        </section>
+
+        {/* Signal types */}
+        <section id="signals" className="section section-tight">
+          <div className="shell">
+            <SectionHead index="03" id="Signals" title="Every signal explains itself" lede="Each setup says what kind of trade it is and why, written like a note from an analyst, not a ticker and two numbers." />
+            <MotionGroup className="notes">
+              {exampleSignals.map(s => (
+                <article className="card note-card" key={s.kind}>
+                  <p className="signal-top"><SignalTag kind={s.kind} /><span>{s.pair} · {s.timeframe}</span></p>
+                  <p className="signal-body">{s.note}</p>
+                  <dl className="levels">
+                    <div><dt>Entry</dt><dd>{s.entry}</dd></div>
+                    <div><dt>Stop</dt><dd>{s.stop}</dd></div>
+                    <div><dt>Target</dt><dd>{s.target}</dd></div>
+                  </dl>
+                </article>
+              ))}
+            </MotionGroup>
+            <p className="fine">Example signals. Real ones carry live prices.</p>
+          </div>
+        </section>
+
+        {/* Trust */}
+        <MotionSection className="section trust">
+          <div className="shell">
+            <p className="section-index"><span>04</span>Discipline</p>
+            <p className="trust-text">The same rules, every candle, every pair. <span>SwiftChart doesn’t chase, doesn’t get bored and doesn’t revenge-trade. It checks the zone, the sweep and the regime every single time, and only speaks up when all three line up.</span></p>
+            <div className="built-on">
+              <p>Built on the data and tools traders already use</p>
+              <ul>{builtOn.map(name => <li key={name}>{name}</li>)}</ul>
+            </div>
+          </div>
+        </MotionSection>
+
+        {/* Pricing */}
+        <section id="pricing" className="section">
+          <div className="shell">
+            <SectionHead index="05" id="Pricing" title="Simple pricing" lede="Signals for $9.99. Every tool for $19.99. Billed monthly." />
+            <div className="plans">
+              {pricing.plans.map((plan, i) => (
+                <PlanMotion className={`card plan plan-${plan.id}`} key={plan.id} index={i}>
+                  <div className="plan-head">
+                    <h3>{plan.name}</h3>
+                    {plan.id === 'pro' && <span className="chip chip-blue">All tools</span>}
+                  </div>
+                  <p className="plan-summary">{plan.summary}</p>
+                  <p className="plan-price"><CountPrice price={plan.price} delay={i * 140} /><span>{plan.period}</span></p>
+                  <p className="plan-daily">{plan.daily}</p>
+                  <ul className="ticks">
+                    {plan.features.map(f => <li key={f}><Icon name="check" size={15} />{f}</li>)}
+                  </ul>
+                  <div className="plan-actions">
+                    {pricing.checkoutAvailable ? (
+                      <a className={`btn ${plan.id === 'pro' ? 'btn-primary' : 'btn-ghost'} btn-block`} href={pricing.checkoutUrl} target="_blank" rel="noopener noreferrer">{plan.cta}<span className="sr-only"> (opens in a new tab)</span></a>
+                    ) : (
+                      <>
+                        <a className={`btn ${plan.id === 'pro' ? 'btn-primary' : 'btn-ghost'} btn-block`} href={links.signals} target="_blank" rel="noopener noreferrer">Start the Telegram bot<span className="sr-only"> (opens in a new tab)</span></a>
+                        <p className="plan-soon"><span className="pending-dot" />Checkout opens soon</p>
+                      </>
+                    )}
+                  </div>
+                </PlanMotion>
               ))}
             </div>
           </div>
         </section>
 
-        <Pricing />
-
-        <section id="faq" className="faq">
-          <div className="container faq-layout">
-            <RevealHeading>Questions people ask first</RevealHeading>
-            <div className="faq-list card">
-              {faqs.map(faq => <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />)}
+        {/* FAQ */}
+        <section id="faq" className="section">
+          <div className="shell faq-grid">
+            <SectionHead index="06" id="FAQ" title="Questions" lede="Anything else, ask Agent Swift on Telegram." />
+            <div className="faq-list">
+              {faqs.map(f => <FaqItem key={f.question} question={f.question} answer={f.answer} />)}
             </div>
           </div>
         </section>
 
-        <MotionSection className="closing">
-          <div className="container closing-inner">
-            <TypedHeading as="h2" text="Let the setup find you." />
-            <p className="closing-lede">Pick Basic for the signals, or Pro for every tool.</p>
-            <StartButtons />
+        {/* CTA */}
+        <MotionSection className="cta">
+          <div className="cta-glow" aria-hidden="true" />
+          <div className="shell cta-inner">
+            <h2>Let the setup find you.</h2>
+            <p>Start with Basic for the signals, or go Pro for every tool.</p>
+            <a className="btn btn-primary btn-lg" href="#pricing">Get started<Icon name="arrow" size={18} /></a>
           </div>
-          <Clouds id="clouds-closing" />
         </MotionSection>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <a href="#top" className="brand-link" aria-label="SwiftChart home"><Brand /></a>
-          <nav aria-label="Footer navigation">
-            {products.filter(p => p.destinationUrl).map(p => <a key={p.id} href={p.destinationUrl!} target="_blank" rel="noopener noreferrer">{p.shortName}<span className="sr-only"> (opens in a new tab)</span></a>)}
-            {siteConfig.contactLinks.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span className="sr-only"> (opens in a new tab)</span></a>)}
-          </nav>
-          <p className="disclaimer">SwiftChart provides market analysis, not financial advice, and does not place trades. Trading involves risk and you can lose money. © {new Date().getFullYear()} SwiftChart</p>
+
+      <footer className="footer">
+        <div className="shell">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <Brand />
+              <p>Crypto trade setups, sent to Telegram only when they are confirmed.</p>
+            </div>
+            <div className="footer-col">
+              <p>Products</p>
+              <a href="#product-signals">Signals</a>
+              <a href="#product-web">Web App</a>
+              <a href="#product-agent">Agent Swift</a>
+            </div>
+            <div className="footer-col">
+              <p>Learn</p>
+              <a href="#how">How it works</a>
+              <a href="#signals">Signal types</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#faq">FAQ</a>
+            </div>
+            <div className="footer-col">
+              <p>Open</p>
+              <a href={links.signals} target="_blank" rel="noopener noreferrer">Signals bot</a>
+              <a href={links.agent} target="_blank" rel="noopener noreferrer">Agent Swift</a>
+              <a href={links.app} target="_blank" rel="noopener noreferrer">Web app</a>
+              {siteConfig.contactLinks.map(l => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+            </div>
+          </div>
+          <div className="footer-base">
+            <p>© {new Date().getFullYear()} SwiftChart</p>
+            <p className="disclaimer">SwiftChart provides market analysis for information only. It is not financial advice, and it does not place trades. Trading crypto carries a high risk of loss. Past setups do not predict future results.</p>
+          </div>
         </div>
       </footer>
     </>

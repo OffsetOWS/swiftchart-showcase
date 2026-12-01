@@ -27,7 +27,8 @@ npm run build      # production build
 2. **Better captures of the app and indicator.** The app capture shows the "no setup" state; one with a live setup on screen sells harder. The indicator capture is a light-theme forex chart; a dark crypto chart with the panel readable would match the site.
 3. **TradingView link.** Set `destinationUrl` on the indicator once it is published. Until then the page says "Coming to TradingView soon".
 4. **Domain.** Set `siteConfig.publicOrigin`. That also switches on search-engine indexing, which is off until then.
-5. **Check the claims.** The copy says: live Binance and Hyperliquid data, seven market regimes, take-profit alerts, a 48-hour window on every signal, crypto and forex. Edit `config/products.ts` if any of these is not live yet.
+5. **Check the claims.** The copy says: live Binance and Hyperliquid data, seven market regimes, take-profit alerts in R, a 48-hour window on every signal, an analyst's note on every signal, and three signal types (clear long, clear short, bounce long). Edit `config/products.ts` (and `exampleSignals` in `components/previews.tsx`) if any of these is not live yet.
+6. **App capture still shows the Forex toggle.** The Forex build is off for now, so retake `web-app.jpg` once it is removed from the app.
 
 The site makes no performance or profit claims, and the footer carries a risk notice. Keep it that way unless you have published results to point to.
 

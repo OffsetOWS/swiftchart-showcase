@@ -1,13 +1,14 @@
 import type { Product } from '@/config/products';
+import { Icon } from './icon';
 
-/** The button that opens a product. With no confirmed destination it shows an honest "coming soon" note instead. */
-export function AccessLink({ product, variant = 'primary' }: { product: Product; variant?: 'primary' | 'outline' }) {
+/** The link that opens a product. With no confirmed destination it shows an honest "coming soon" note instead. */
+export function AccessLink({ product }: { product: Product }) {
   if (!product.destinationUrl) {
-    return <p className="access-pending"><span className="pending-dot" />Coming to {product.platform} soon</p>;
+    return <p className="link-pending"><span className="pending-dot" />Coming to {product.platform} soon</p>;
   }
   return (
-    <a className={`button button-${variant}`} href={product.destinationUrl} target="_blank" rel="noopener noreferrer">
-      {product.accessLabel}
+    <a className="link-arrow" href={product.destinationUrl} target="_blank" rel="noopener noreferrer">
+      {product.accessLabel}<Icon name="arrow" size={16} />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );

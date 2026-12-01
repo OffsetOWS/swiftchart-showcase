@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/anton';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import { siteConfig } from '@/config/products';
 import './globals.css';
@@ -18,8 +17,8 @@ export const metadata: Metadata = {
   // Search engines are allowed in automatically once siteConfig.publicOrigin is set.
   robots: { index: live, follow: live },
 };
-export const viewport: Viewport = { themeColor: '#2c99d6', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: siteConfig.theme === 'light' ? '#ffffff' : '#08090b', colorScheme: siteConfig.theme };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" data-theme={siteConfig.theme}><body>{children}</body></html>;
 }
