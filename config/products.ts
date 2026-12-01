@@ -21,6 +21,8 @@ export type Product = {
   points: string[];
   destinationUrl: string | null;
   accessLabel: string;
+  /** Not open yet: shown with a 'Coming soon' note instead of a link. */
+  comingSoon?: boolean;
   screenshot: Screenshot | null;
   /** Optional second capture, shown as a close-up in the product's own section. */
   detail?: Screenshot;
@@ -45,6 +47,8 @@ export type Plan = {
   /** Optional small label on the card. */
   badge?: string;
   cta: string;
+  /** Hidden from pricing until it launches. */
+  hidden?: boolean;
 };
 
 export const pricing = {
@@ -82,9 +86,10 @@ export const pricing = {
         'Access to new features as they launch',
       ],
       cta: 'Go Pro',
+      hidden: true,
     },
   ] as Plan[],
-  note: 'Both plans are billed monthly. Checkout is opening soon: start the Telegram bot now and you’ll be set up the moment it does.',
+  note: 'Billed monthly. Checkout is opening soon: start the Telegram bot now and you’ll be set up the moment it does.',
 };
 
 export const products: Product[] = [
@@ -96,7 +101,7 @@ export const products: Product[] = [
     plan: 'Basic and Pro',
     headline: 'The setup comes to you.',
     description:
-      'A Telegram bot that messages you when a setup is confirmed, then keeps you posted as the trade plays out. No chart-watching in between. Included in Basic and Pro.',
+      'A Telegram bot that messages you when a setup is confirmed, then keeps you posted as the trade plays out. No chart-watching in between. Included in Basic.',
     points: [
       'Only confirmed setups are sent. Weak, mid-range ones are filtered out before they reach you.',
       'Each signal comes with a short analyst’s note: why the trade, and whether it is a clear long, a clear short or a bounce.',
@@ -117,7 +122,7 @@ export const products: Product[] = [
     description:
       'Open it on your phone or laptop to see what the market is doing right now, run a scan yourself, and look back through past setups.',
     points: [
-      'Live data from Binance and Hyperliquid.',
+      'Live crypto market data, around the clock.',
       'See the current market regime in plain words, such as “Bearish, selective”.',
       'Open any setup for the full plan: entry zone, stop loss, two targets and the reasoning.',
       'Every past setup is kept in History.',
@@ -155,13 +160,14 @@ export const products: Product[] = [
     ],
     destinationUrl: links.agent,
     accessLabel: 'Chat with Agent Swift',
+    comingSoon: true,
     screenshot: null,
   },
 ];
 
 /** The four steps behind every signal. Each one is marked on the chart diagram by its number. */
 export const steps = [
-  { title: 'Maps the zones', body: 'Finds the support and resistance levels where price has turned before, from live Binance and Hyperliquid data.' },
+  { title: 'Maps the zones', body: 'Finds the support and resistance levels where price has turned before, from live market data.' },
   { title: 'Spots the sweep', body: 'Catches the moment price spikes through a level to grab liquidity, then snaps back.' },
   { title: 'Reads the regime', body: 'Sorts the market into one of seven regimes, so a setup is only taken when conditions suit it.' },
   { title: 'Sends it, or waits', body: 'Confirmed setups go to Telegram. Everything else is dropped, and you are told to wait.' },
@@ -174,31 +180,29 @@ export const siteConfig = {
   brandMark: '/brand-mark.png',
   title: 'SwiftChart: crypto trade setups, sent to Telegram only when they are confirmed',
   description:
-    'SwiftChart reads the market for you. It maps support and resistance, spots liquidity sweeps, and sends a setup to Telegram only when it is confirmed. Web app, Telegram signals and Agent Swift.',
+    'SwiftChart reads the market for you. It maps support and resistance, spots liquidity sweeps, and sends a setup to Telegram only when it is confirmed. Web app and Telegram signals.',
   /** Set to the final public address (for example "https://swiftchart.xyz") to switch on search indexing and share links. */
   publicOrigin: null as string | null,
   contactLinks: [] as { label: string; url: string }[],
 };
 
 export const faqs = [
-  { question: 'What does it cost?', answer: 'Basic is $9.99 a month and covers Telegram signals. Pro is $19.99 a month and adds Agent Swift and access to new features. There is no free plan.' },
-  { question: 'What is the difference between Basic and Pro?', answer: 'Basic gets you the signals on Telegram. Pro gets you every SwiftChart tool: signals, Agent Swift, and new features as they launch.' },
-  { question: 'Which markets does SwiftChart cover?', answer: 'Crypto. Signals, Agent Swift and the web app read live Binance and Hyperliquid data.' },
+  { question: 'What does it cost?', answer: 'Basic is $9.99 a month and covers Telegram signals, take-profit alerts and the web app. There is no free plan. Pro, with Agent Swift, is coming soon.' },
+  { question: 'What is the difference between Basic and Pro?', answer: 'Basic gets you the signals on Telegram and the web app. Pro will add Agent Swift and new features. It is coming soon.' },
+  { question: 'Which markets does SwiftChart cover?', answer: 'Crypto. Signals and the web app read live crypto market data around the clock.' },
   { question: 'What is a bounce setup?', answer: 'A long taken against a falling trend, after price sweeps a level and snaps back. It is a shorter, quicker trade than a clear long, and the signal says so, so you know which one you are looking at.' },
-  { question: 'How do I get started?', answer: 'Pick a plan, then open the SwiftChart Signals bot on Telegram and press Start. Setups arrive there as soon as they are confirmed. Pro members also get Agent Swift.' },
+  { question: 'How do I get started?', answer: 'Pick a plan, then open the SwiftChart Signals bot on Telegram and press Start. Setups arrive there as soon as they are confirmed.' },
   { question: 'Does it place trades for me?', answer: 'No. SwiftChart finds and explains setups. You decide whether to take them and place the trade yourself, on whichever exchange or broker you use.' },
-  { question: 'How is Signals different from Agent Swift?', answer: 'Signals is a feed: it messages you when a setup is confirmed and when a trade hits take-profit. Agent Swift is a conversation: you ask it questions and it answers. They are two separate Telegram bots.' },
+  { question: 'How is Signals different from Agent Swift?', answer: 'Signals is a feed: it messages you when a setup is confirmed and when a trade hits take-profit. Agent Swift, coming with Pro, will be a conversation: you ask it questions and it answers.' },
   { question: 'Why did I not get a signal today?', answer: 'Because nothing passed the filter. SwiftChart drops weak and mid-range setups, so quiet days are expected. The web app shows the current regime, so you can see why it is waiting.' },
   { question: 'How long does a signal stay open?', answer: 'Up to 48 hours. If a setup has not played out by then, it is closed, so you are never left holding an old idea.' },
 ];
 
 /** The stats band under the hero. Keep every line true. */
 export const facts = [
-  { label: 'Data', value: 'Live', caption: 'Binance and Hyperliquid', note: 'read around the clock' },
+  { label: 'Data', value: 'Live', caption: 'crypto market data', note: 'read around the clock' },
   { label: 'Regimes', value: '7', caption: 'market regimes', note: 'a setup only fires when the regime suits it' },
   { label: 'Exit window', value: '48h', caption: 'maximum life of a signal', note: 'nothing is left hanging open' },
   { label: 'Execution', value: '0', caption: 'trades placed for you', note: 'every decision stays yours' },
 ];
 
-/** Shown in the trust section. Plain wordmarks, not logos: these are the data and tools SwiftChart is built on. */
-export const builtOn = ['Binance', 'Hyperliquid', 'Telegram'];

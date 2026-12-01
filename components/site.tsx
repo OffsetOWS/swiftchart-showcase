@@ -1,4 +1,4 @@
-import { builtOn, facts, faqs, links, pricing, products, siteConfig } from '@/config/products';
+import { facts, faqs, links, pricing, products, siteConfig } from '@/config/products';
 import { AccessLink } from './access-link';
 import { FaqItem } from './faq-item';
 import { Header } from './header';
@@ -104,7 +104,7 @@ export function Site() {
                   <div className={`tile-visual tile-${p.id}`} aria-hidden="true">
                     <TileArt id={p.id} />
                   </div>
-                  <p className="tile-meta">{p.platform}<span>·</span>{p.plan}</p>
+                  <p className="tile-meta">{p.platform}<span>·</span>{p.comingSoon ? 'Coming soon' : 'Basic'}</p>
                   <h3>{p.shortName}</h3>
                   <p className="tile-line">{p.headline}</p>
                   <div className="tile-link"><AccessLink product={p} /></div>
@@ -148,19 +148,15 @@ export function Site() {
           <div className="shell">
             <p className="section-index"><span>04</span>Discipline</p>
             <p className="trust-text">The same rules, every candle, every pair. <span>SwiftChart doesn’t chase, doesn’t get bored and doesn’t revenge-trade. It checks the zone, the sweep and the regime every single time, and only speaks up when all three line up.</span></p>
-            <div className="built-on">
-              <p>Built on the data and tools traders already use</p>
-              <ul>{builtOn.map(name => <li key={name}>{name}</li>)}</ul>
-            </div>
           </div>
         </MotionSection>
 
         {/* Pricing */}
         <section id="pricing" className="section">
           <div className="shell">
-            <SectionHead index="05" id="Pricing" title="Simple pricing" lede="Signals for $9.99. Every tool for $19.99. Billed monthly." />
+            <SectionHead index="05" id="Pricing" title="Simple pricing" lede="One plan to start: Basic, $9.99 a month. Pro, with Agent Swift, is coming soon." />
             <div className="plans">
-              {pricing.plans.map((plan, i) => (
+              {pricing.plans.filter(plan => !plan.hidden).map((plan, i) => (
                 <PlanMotion className={`card plan plan-${plan.id}`} key={plan.id} index={i}>
                   <div className="plan-head">
                     <h3>{plan.name}</h3>
@@ -191,7 +187,7 @@ export function Site() {
         {/* FAQ */}
         <section id="faq" className="section">
           <div className="shell faq-grid">
-            <SectionHead index="06" id="FAQ" title="Questions" lede="Anything else, ask Agent Swift on Telegram." />
+            <SectionHead index="06" id="FAQ" title="Questions" lede="Anything else? Message us on Telegram." />
             <div className="faq-list">
               {faqs.map(f => <FaqItem key={f.question} question={f.question} answer={f.answer} />)}
             </div>
@@ -203,7 +199,7 @@ export function Site() {
           <div className="cta-glow" aria-hidden="true" />
           <div className="shell cta-inner">
             <h2>Let the setup find you.</h2>
-            <p>Start with Basic for the signals, or go Pro for every tool.</p>
+            <p>Basic is $9.99 a month. Signals, take-profit alerts and the web app.</p>
             <a className="btn btn-primary btn-lg" href="#pricing">Get started<Icon name="arrow" size={18} /></a>
           </div>
         </MotionSection>
@@ -232,8 +228,7 @@ export function Site() {
             <div className="footer-col">
               <p>Open</p>
               <a href={links.signals} target="_blank" rel="noopener noreferrer">Signals bot</a>
-              <a href={links.agent} target="_blank" rel="noopener noreferrer">Agent Swift</a>
-              <a href={links.app} target="_blank" rel="noopener noreferrer">Web app</a>
+                            <a href={links.app} target="_blank" rel="noopener noreferrer">Web app</a>
               {siteConfig.contactLinks.map(l => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
             </div>
           </div>

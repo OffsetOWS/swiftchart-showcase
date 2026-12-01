@@ -19,7 +19,7 @@ function horizontal(): Layout {
   const outputs: Node[] = [
     { id: 'tg', label: 'Telegram Signals', sub: 'Confirmed setups', x: 1040, y: 130, w: 240 },
     { id: 'web', label: 'Web App', sub: 'Regimes and history', x: 1040, y: 240, w: 240 },
-    { id: 'agent', label: 'Agent Swift', sub: 'Ask about any chart', x: 1040, y: 350, w: 240 },
+    { id: 'agent', label: 'Agent Swift', sub: 'Coming soon with Pro', x: 1040, y: 350, w: 240 },
   ];
   const engine = { x: 600, y: 240, w: 320, h: 236 };
   const inX = engine.x - engine.w / 2, outX = engine.x + engine.w / 2;
@@ -47,7 +47,7 @@ function vertical(): Layout {
   const outputs: Node[] = [
     { id: 'tg', label: 'Telegram Signals', sub: 'Confirmed setups', x: 222, y: 500, w: 300 },
     { id: 'web', label: 'Web App', sub: 'Regimes and history', x: 222, y: 570, w: 300 },
-    { id: 'agent', label: 'Agent Swift', sub: 'Ask about any chart', x: 222, y: 640, w: 300 },
+    { id: 'agent', label: 'Agent Swift', sub: 'Coming soon with Pro', x: 222, y: 640, w: 300 },
   ];
   const top = engine.y - engine.h / 2, bottom = engine.y + engine.h / 2;
   const flows: Flow[] = [];

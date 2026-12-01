@@ -309,7 +309,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .built-on li:last-child { border-right: 1px solid var(--border); }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+.plans { display: grid; grid-template-columns: minmax(0, 520px); gap: var(--s3); }
 .plan { padding: var(--s4); display: flex; flex-direction: column; }
 .plan-pro { border-color: var(--blue-line); background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 7%, var(--card)), var(--card) 40%); }
 .plan-head { display: flex; justify-content: space-between; align-items: center; }
